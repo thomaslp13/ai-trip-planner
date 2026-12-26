@@ -16,6 +16,9 @@
   * Δοκίμασα να φέρω αυτόματα τα ratings (`beach`, `culture`, `nightlife`, `nature`, `relaxation`) από APIs (OpenStreetMap/Overpass, Photon, Wikipedia), αλλά είτε έβγαζαν errors/rate limits είτε επέστρεφαν λάθος τιμές (π.χ. «παραλίες» στη Ρώμη και το Μιλάνο).
   * Αποφάσισα να διαγράψω αυτά τα scripts και να βάλω τα ratings χειροκίνητα (1–10) με σταθερό κριτήριο, ώστε το dataset να είναι καθαρό και ρεαλιστικό.
 
-### Επόμενο βήμα
-* Να συμπληρώσω τα τελικά ratings στο CSV.
-* Να γράψω το script που θα ελέγχει ότι το CSV δεν έχει κενά ή λάθος τιμές (έκτος 1–10).
+## Μέρα 2: Υλοποίηση των Domain Models (`app/models/domain.py`)
+* Έγραψα τις βασικές κλάσεις του συστήματος:
+  * `TravelStyle` (Enum) για τα επίπεδα ταξιδιού (*Budget*, *Mid-Range*, *Luxury*) και τους πολλαπλασιαστές κόστους.
+  * `UserPreferences` και `Destination` (`@dataclass`) με μέθοδο `to_feature_vector()` για τη μετατροπή των ratings σε διάνυσμα για το ML μοντέλο, και `adjusted_daily_cost()` στο `Destination`.
+  * `FeatureContribution` και `RecommendationResult` (`@dataclass`) για τη δομή των τελικών προτάσεων και των εξηγήσεων SHAP.
+* Έλεγξα τη λειτουργία τους με ένα γρήγορο test μέσα σε `if __name__ == "__main__":`.
