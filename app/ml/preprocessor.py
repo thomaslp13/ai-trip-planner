@@ -2,22 +2,30 @@ from typing import List, Tuple
 import pandas as pd
 from geopy.distance import geodesic
 from app.models.domain import Destination, UserPreferences
-import csv
 
-class DataPreprocessor():
+
+class DataPreprocessor:
     def __init__(self, cost_per_km: float = 0.12, base_flight_fee: float = 60.0):
         self.cost_per_km = cost_per_km
         self.base_flight_fee = base_flight_fee
 
-    def load_destinations(csv_path : str) -> list[Destination]:
+    def load_destinations(self, csv_path: str) -> List[Destination]:
         destinations: List[Destination] = []
-        with open("destinations.csv", encoding= 'utf-8-sig') as csvfile:
-            csvreader = csv.DictReader(csvfile)
+        df = pd.read_csv(csv_path)
 
-            count = 0
+        for row in df.itertuples():
+            dest = Destination(
+                city = row.city,
+                country = row.country,
+                latitude = float(row.latitude),
+                longitude = float(row.longitude),
+                daily_cost_eur = float(row.daily_cost_eur),
+                beach = float(row.beach),
+                culture = float(row.culture),
+                nightlife = float(row.nightlife),
+                nature = float(row.nature),
+                relaxation = float(row.relaxation),
+            )
+            destinations.append(dest)
 
-            for row in csvreader:
-                count = count + 1
-                if count > 51:
-                    break
-                Destination.append(row['city'])
+        return destinations
