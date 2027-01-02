@@ -45,3 +45,16 @@ class DataPreprocessor:
             travel_cost = (self.base_flight_fee + distance_km * self.cost_per_km) * preferences.travelers
 
         return round(stay_cost + travel_cost, 2)
+
+    def filter_by_budget(self, destinations: List[Destination], preferences: UserPreferences) -> List[Tuple[Destination, float, float]]:
+        eligible: List[Tuple[Destination, float, float]] = []        
+        origin = (preferences.origin_lat, preferences.origin_lon)
+
+        for dest in destinations:
+            distance_km = self.calculate_distance(origin, (dest.latitude, dest.longitude))
+            total_cost = self.estimate_total_cost(dest, preferences, distance_km)
+            if total_cost <= preferences.budget_eur:
+                eligible.append((dest, distance_km, total_cost))
+
+        return eligible
+
