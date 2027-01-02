@@ -33,3 +33,15 @@ class DataPreprocessor:
     def calculate_distance(self, origin: Tuple[float, float], destination: Tuple[float, float]) -> float:
         distance = geodesic(origin, destination).kilometers
         return round(distance, 1)
+
+    def estimate_total_cost(self, destination: Destination, preferences: UserPreferences, distance_km: float) -> float:
+        adjusted_daily = destination.adjusted_daily_cost(preferences.travel_style)
+
+        stay_cost = adjusted_daily * preferences.days * preferences.travelers
+
+        if distance_km < 100:
+            travel_cost = 0.0
+        else:
+            travel_cost = (self.base_flight_fee + distance_km * self.cost_per_km) * preferences.travelers
+
+        return round(stay_cost + travel_cost, 2)
