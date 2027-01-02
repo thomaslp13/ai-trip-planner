@@ -29,3 +29,7 @@ class DataPreprocessor:
             destinations.append(dest)
 
         return destinations
+
+    def calculate_distance(self, origin: Tuple[float, float], destination: Tuple[float, float]) -> float:
+        distance = geodesic(origin, destination).kilometers
+        return round(distance, 1)
